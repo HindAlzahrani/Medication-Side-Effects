@@ -40,16 +40,22 @@
             </div>
             <div class="form-coentnt">
                 <h2>LOGIN</h2>
-                <form action="#">
+                <!-- ✅ Display error message -->
+                <?php if (session()->getFlashdata('error')) : ?>
+                    <div style="color: red; padding: 10px; background: #ffe0e0; border-radius: 5px;">
+                        <?= session()->getFlashdata('error') ?>
+                    </div>
+                <?php endif; ?>
+                <form action=<?= route_to('login'); ?> method="POST">
                     <div class="input-field">
-                        <input type="text" required>
-                        <label>National ID</label>
+                        <input type="text" id="urn" name="urn" required>
+                        <label>URN</label>
                     </div>
                     <!-- <div class="input-field">
-                        <input type="password" required>
-                        <label>Password</label>
-                    </div>
-                    <a href="#" class="forgot-pass">Forgot passowrd?</a> -->
+                        <input type="otp" required>
+                        <label>Enter OTP</label>
+                    </div> -->
+                    <!-- <a href="#" class="forgot-pass">Forgot passowrd?</a> -->
                     <button type="submit">Send OTP</button>
                 </form>
                 <div class="bottom-link">
